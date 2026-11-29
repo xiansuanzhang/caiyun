@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>你是哪种有钱人</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="你是哪种有钱人">
+<meta property="og:description" content="20 道题，测测你是哪种有钱人">
+<meta property="og:url" content="https://xiansuanzhang.github.io/caiyun/">
+<meta property="og:image" content="https://xiansuanzhang.github.io/caiyun/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+--paper:#fcfcf6;
+--ink:#141414;
+--ink-soft:#3d3d3d;
+--ink-faint:#a6a69e;
+--line:#141414;
+--line-thin:#9a9a8e;
+--red:#c0272d;
+--mono:"IBM Plex Mono",ui-monospace,monospace;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{ touch-action:manipulation;}
+body{
+margin:0; background:var(--paper); color:var(--ink);
+font-family:var(--sans); font-size:16px; line-height:1.6;
+touch-action:manipulation;
+}
+button{ font-family:inherit; cursor:pointer; touch-action:manipulation;}
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums;}
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 48px;}
+.sheet{
+border:1.5px solid var(--line);
+padding:26px 22px 30px;
+background:var(--paper);
+}
+@media (max-width:480px){.sheet{ padding:20px 16px 24px;}}
+
+/* ---------- Report head (shared) ---------- */
+.report-head{
+display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+}
+.rh-title{ font-size:20px; font-weight:900; letter-spacing:.15em; white-space:nowrap;}
+.rh-dept{ font-size:13px; color:var(--ink-soft); letter-spacing:.25em; white-space:nowrap;}
+.rh-en{
+font-family:var(--mono); font-size:11.5px; letter-spacing:.18em;
+color:var(--line-thin); margin:3px 0 0; text-align:left;
+}
+.rh-proj{ font-size:14.5px; font-weight:700; letter-spacing:.12em; margin:10px 0 0;}
+
+/* ---------- K-line motif ---------- */
+.kline{ display:block; width:100%; height:40px; margin-top:12px;}
+.kline .wick{ stroke-width:1.6;}
+.kline .up{ fill:var(--red); stroke:var(--red);}
+.kline .dn{ fill:var(--ink); stroke:var(--ink);}
+.kline .base{ stroke:var(--line-thin); stroke-width:1;}
+
+/* ---------- Cover ---------- */
+h1.cover-title{
+font-size:56px; font-weight:900; letter-spacing:.08em;
+margin:18px 0 6px; line-height:1.15;
+}
+.cover-sub{ font-size:16px; color:var(--ink-soft); margin:0 0 22px;}
+table.info{ width:100%; border-collapse:collapse; margin:0 0 26px;}
+table.info th, table.info td{
+border:1px solid var(--line); padding:10px 12px; font-size:15px; text-align:left;
+}
+table.info th{ width:34%; font-weight:500; background:transparent;}
+.btn{
+display:block; width:100%; min-height:52px;
+border:1.5px solid var(--line); background:var(--ink); color:var(--paper);
+font-size:17px; font-weight:700; letter-spacing:.2em; padding:12px;
+}
+.btn:active{ opacity:.85;}
+.btn.ghost{ background:var(--paper); color:var(--ink); letter-spacing:.1em; font-weight:500;}
+.btn.ghost:disabled{ opacity:.32; cursor:default;}
+.prev-link{
+display:block; margin:8px 0 0; padding:12px 8px 12px 0;
+background:none; border:none; text-align:left;
+font-size:13.5px; color:var(--line-thin); letter-spacing:.08em;
+}
+.prev-link:active{ color:var(--ink-soft);}
+.cover-note{ font-size:12.5px; color:var(--ink-soft); margin:16px 0 0;}
+
+/* ---------- Quiz ---------- */
+.quiz-head{
+display:flex; justify-content:space-between; align-items:baseline;
+border-bottom:1.5px solid var(--line); padding-bottom:8px; margin:18px 0 6px;
+}
+.quiz-head .prog{ font-size:15px;}
+.quiz-head .dept{ font-size:13px; color:var(--ink-soft); letter-spacing:.2em;}
+.progress-track{ height:4px; border:1px solid var(--line); margin:10px 0 26px;}
+.progress-fill{ height:100%; background:var(--ink); width:0%; transition:width .25s ease;}
+@media (prefers-reduced-motion: reduce){.progress-fill{ transition:none;}}
+.q-num{ font-size:13px; color:var(--ink-soft); letter-spacing:.25em; margin:0 0 8px;}
+.q-text{ font-size:21px; font-weight:700; line-height:1.5; margin:0 0 24px;}
+.opt{
+display:block; width:100%; text-align:left;
+border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
+font-size:16.5px; line-height:1.55; padding:16px 16px; margin:0 0 14px; min-height:56px;
+}
+.opt:active{ background:var(--ink); color:var(--paper);}
+.opt .opt-tag{ font-family:var(--mono); font-size:13px; margin-right:10px;}
+
+/* ---------- Result ---------- */
+.name-zone{ position:relative; margin:26px 0 4px; padding-right:8px;}
+.type-name{ font-size:44px; font-weight:900; line-height:1.2; letter-spacing:.03em; margin:0; white-space:nowrap;}
+@media (max-width:480px){.type-name{ font-size:38px;}}
+.type-sub-line{ font-size:14px; color:var(--ink-soft); margin:8px 0 0;}
+.stamp{
+position:absolute; top:-14px; right:2px;
+color:var(--red); border:2.5px solid var(--red);
+padding:5px 12px 6px; font-size:19px; font-weight:900; letter-spacing:.18em;
+transform:rotate(-9deg); background:transparent; white-space:nowrap;
+box-shadow:inset 0 0 0 1.5px var(--paper), inset 0 0 0 3px var(--red);
+opacity:.92;
+}
+.sec-label{
+font-size:13px; letter-spacing:.3em; color:var(--ink-soft);
+border-bottom:1px solid var(--line-thin); padding-bottom:5px; margin:28px 0 12px;
+}
+/* market-quote style dimension rows */
+.dim-row{ border:1px solid var(--line); padding:10px 12px 11px; margin:0 0 10px;}
+.dim-top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.dim-name{ font-size:15px; color:var(--ink-soft); letter-spacing:.12em;}
+.dim-mid{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:2px;}
+.dim-lead{ font-size:16.5px; font-weight:900;}
+.dim-second{ font-size:13px; color:var(--ink-soft); white-space:nowrap;}
+.dim-bar{ height:7px; border:1px solid var(--line); margin-top:9px;}
+.dim-bar i{ display:block; height:100%; background:var(--ink);}
+
+.verdict{ font-size:17.5px; line-height:1.85; margin:0; text-align:justify;}
+.body-text{ font-size:16px; line-height:1.85; margin:0; text-align:justify;}
+.blessing{ font-size:17px; line-height:1.85; margin:0; text-align:justify;}
+.prob-line{ font-size:16px; margin:22px 0 0;}
+.prob-line .p-num{ font-size:20px; font-weight:600;}
+.fine-print{ font-size:10.5px; color:var(--ink-faint); margin:18px 0 0;}
+.barcode-zone{ margin:26px 0 0;}
+.barcode-zone svg{ display:block; width:196px; height:52px;}
+.barcode-code{ font-size:12.5px; color:var(--ink-soft); letter-spacing:.3em; margin-top:5px;}
+.btn-row{ margin-top:28px; display:grid; gap:12px;}
+.btn-row .btn{ letter-spacing:.12em;}
+.foot-link{ text-align:center; margin:14px 0 0; font-size:13px;}
+.foot-link a{ color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; padding:10px 6px; display:inline-block;}
+
+/* ---------- Modal / toast ---------- */
+.modal{
+position:fixed; inset:0; background:rgba(20,20,20,.72);
+display:none; align-items:flex-start; justify-content:center;
+overflow-y:auto; padding:22px 14px; z-index:50;
+}
+.modal.open{ display:flex;}
+.modal-box{ background:var(--paper); border:1.5px solid var(--line); max-width:440px; width:100%; padding:16px;}
+.modal-box img{ width:100%; display:block; border:1px solid var(--line-thin);}
+.modal-box p{ font-size:13.5px; color:var(--ink-soft); margin:12px 0; text-align:center;}
+.toast{
+position:fixed; left:50%; bottom:34px; transform:translateX(-50%);
+background:var(--ink); color:var(--paper); font-size:14.5px;
+padding:11px 20px; display:none; z-index:60; white-space:nowrap;
+}
+.toast.show{ display:block;}
+[hidden]{ display:none!important;}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= COVER ================= -->
+<section id="screen-cover" class="sheet">
+<div class="report-head">
+<span class="rh-title">财运检测报告</span>
+<span class="rh-dept">财神科</span>
+</div>
+<p class="rh-en">FORTUNE COMPOSITION REPORT</p>
+<p class="rh-proj">检验项目：你是哪种有钱人</p>
+<svg class="kline" viewBox="0 0 720 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h1 class="cover-title">财运体检</h1>
+<p class="cover-sub">钱从哪来、往哪去，测测就知道</p>
+<table class="info">
+<tr><th>科室</th><td>财神科</td></tr>
+<tr><th>检测方法</th><td>小手点金</td></tr>
+<tr><th>检测数量</th><td><span class="mono">20</span> 题</td></tr>
+</table>
+<button class="btn" id="btn-start" type="button">开始体检</button>
+<p class="cover-note">点错不扣钱，放心大胆点</p>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="screen-quiz" class="sheet" hidden>
+<div class="report-head">
+<span class="rh-title">财运检测报告</span>
+<span class="rh-dept">财神科</span>
+</div>
+<p class="rh-en">FORTUNE COMPOSITION REPORT</p>
+<div class="quiz-head">
+<span class="prog mono" id="prog-text">第 01 / 20 题</span>
+<span class="dept">小手点金中</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+<p class="q-num" id="q-num">QUESTION 01</p>
+<p class="q-text" id="q-text"></p>
+<div id="q-opts"></div>
+<button class="prev-link" id="btn-prev" type="button">← 上一题</button>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="screen-result" class="sheet" hidden>
+<div class="report-head">
+<span class="rh-title">财运检测报告</span>
+<span class="rh-dept">财神科</span>
+</div>
+<p class="rh-en">FORTUNE COMPOSITION REPORT</p>
+<svg class="kline" viewBox="0 0 720 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<div class="name-zone">
+<h2 class="type-name" id="r-name"></h2>
+<div class="stamp" id="r-stamp"></div>
+<p class="type-sub-line" id="r-sub-line"></p>
+</div>
+
+<p class="prob-line">概率 <span class="p-num mono" id="r-prob"></span></p>
+
+<p class="sec-label">四 维 行 情</p>
+<div id="r-dims"></div>
+
+<p class="sec-label">卦 象 说 明</p>
+<p class="body-text" id="r-gua"></p>
+
+<p class="sec-label">说 人 话</p>
+<p class="body-text" id="r-plain"></p>
+
+<p class="sec-label">判 词</p>
+<p class="verdict" id="r-verdict"></p>
+
+<p class="sec-label">寄 语</p>
+<p class="blessing" id="r-blessing"></p>
+
+<p class="fine-print">框架取自十神与卦象，非生辰排盘，娱乐参考</p>
+
+<div class="btn-row">
+<button class="btn ghost" id="btn-again" type="button">再测一次</button>
+<button class="btn" id="btn-save" type="button">保存结果图</button>
+<button class="btn ghost" id="btn-share" type="button">分享给朋友</button>
+</div>
+
+<div class="barcode-zone">
+<svg id="r-barcode" viewBox="0 0 196 52" aria-hidden="true"></svg>
+<div class="barcode-code mono">YSTJZX-CAIYUNTIJIAN</div>
+</div>
+
+<p class="foot-link"><a href="https://xiansuanzhang.github.io/tijian/" target="_blank" rel="noopener">体检中心 · 其他项目</a></p>
+</section>
+</main>
+
+<!-- result image modal -->
+<div class="modal" id="img-modal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<img id="result-img" alt="你是哪种有钱人结果图" />
+<p id="modal-hint">长按图片保存到相册，或点下方按钮下载。</p>
+<button class="btn" id="btn-download" type="button">下载图片</button>
+<button class="btn ghost" id="btn-close-modal" type="button" style="margin-top:10px;">关闭</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+// Types 0-11: A 领薪专业户 B 风口捕手 C 本事变现家 D 点子成金手 E 热闹买单人 F 慢热富贵人
+//             G 金库保管员 H 过路财神 I 大树乘凉人 J 四两选手 K 闷声发财 L 招财体质
+// prob = 20 万次随机模拟真实概率等比例缩放后的展示值（最高者 7.90%），按类型固定。
+var TYPES = [
+{ name:"领薪专业户", pattern:"正财格", gua:"坤为地", stamp:"稳扎稳打", prob:"4.02",
+verdict:"工资到账那天，是你一个月里腰板最直的一天。不追风口，不赌运气，靠主业一格一格往上爬，钱来得不快，但每一笔都写着你的名字。出口在「稳」之外：留一格给手艺和副业，稳中带涨，才是你的完全体。",
+guaText:"坤为地，上坤下坤，纯阴至顺。卦辞曰「元亨，利牝马之贞」；《象》曰：地势坤，君子以厚德载物。正财格主财源有常、积于日常，正合坤土厚载、顺承而生的格局。",
+plain:"翻译一下：你的钱是「种」出来的，不是「抢」出来的。像土地一样，一季一季耕，收成不会爆，但年年有。这种赚法最忌眼红别人的快钱——你的节奏，就是你的护城河。",
+blessing:"明年，稳稳的账户配稳稳的你，细水长流自有回甘。"},
+{ name:"风口捕手", pattern:"偏财格", gua:"火天大有", stamp:"眼疾手快", prob:"7.50",
+verdict:"别人还在观望，你已经下单了；别人刚听说，你已经撤了。眼快手快是真本事，只是手太快时，容易把运气当成实力。出口：每次出手前留三分钟冷静期，赢面就会从「看天」变成「看你」。",
+guaText:"火天大有，上离为火、下乾为天，火在天上，普照无遗。卦辞曰「大有，元亨」；《象》曰：火在天上，大有，君子以遏恶扬善，顺天休命。偏财得位、万物汇聚，正合此卦丰盈之象。",
+plain:"简单说就是：你容易赶上好时候、站对位置，钱和机会自己往你这边聚。但这一卦最忌一个「满」字——赚到的时候别飘，顺手留一笔过冬的，运气才留得住。",
+blessing:"明年风口还会来，你的手速配上冷静，就是王炸。"},
+{ name:"本事变现家", pattern:"食神生财", gua:"火风鼎", stamp:"凭本事赚", prob:"7.90",
+verdict:"你的钱长在手上：手艺越磨越值钱，人越老越吃香。不靠谁赏饭，靠作品说话。慢是唯一的毛病——好东西总想再改改。出口：先交出去，再慢慢改，市场比你更知道它值多少。",
+guaText:"火风鼎，上离为火、下巽为木，木上有火，烹饪成器。卦辞曰「鼎，元吉，亨」；《象》曰：木上有火，鼎，君子以正位凝命。食神生财者，以才华手艺为薪，火候到了，财自成席。",
+plain:"鼎就是一口锅，意思是：你的本事是食材，时间是火候，钱是最后端上桌的那道菜。别人羡慕你「靠爱好赚钱」，其实你熬的是年头。继续熬，这锅只会越炖越香。",
+blessing:"明年，把手艺再磨亮一寸，价格自己会往上走。"},
+{ name:"点子成金手", pattern:"伤官生财", gua:"雷天大壮", stamp:"脑洞兑现", prob:"1.67",
+verdict:"脑子里住着一台点子机器，缺的只是给它接上电源的人。正经路子你嫌慢，野路子你走得比谁都稳。点子多到自己都记不住，是你最大的浪费。出口：随身记下来，一年攒的点子，够开个小公司。",
+guaText:"雷天大壮，上震为雷、下乾为天，雷在天上，声势浩大。卦辞曰「大壮，利贞」；《象》曰：雷在天上，大壮，君子以非礼弗履。伤官主才华外放、锋芒毕露，声势虽盛，贵在守正而行。",
+plain:"你的脑子动静很大，像雷一样，想法一个接一个往外蹦。这一卦的提醒就四个字：别乱劈。点子用在正道上是印钞机，用偏了就是放烟花——好看，不留钱。",
+blessing:"明年，挑一个点子落地，它比一百个想法都值钱。"},
+{ name:"热闹买单人", pattern:"比劫局", gua:"兑为泽", stamp:"义气无价", prob:"3.76",
+verdict:"朋友局上你永远是那个抢着结账的人，钱在热闹里花出去，又在人情里慢慢回来。你的账本一半记钱，一半记义气。出口只有一句：该 AA 的时候别硬撑，朋友不会因为一顿饭散，钱包会。",
+guaText:"兑为泽，上兑下兑，两泽相连，丽泽相滋。卦辞曰「兑，亨，利贞」；《象》曰：丽泽，兑，君子以朋友讲习。此局财随人情往来而动，朋友既是耗财之处，也是生财之源，贵在往来有度。",
+plain:"两片湖连在一起，水互相流。你的钱就是这样：流出去是热闹，流回来是人情。这不叫乱花，这叫投资社交——但闸门得有，不然湖会干。",
+blessing:"明年，热闹继续，账也要清，义气和余额可以兼得。"},
+{ name:"慢热富贵人", pattern:"身弱担财", gua:"山天大畜", stamp:"细嚼慢咽", prob:"5.50",
+verdict:"不是没财，是财来得比你的体力快半步。机会摆在面前，你先想的是「我接得住吗」——这份谨慎，救过你很多次。出口：别硬接大单，先把盘子练大。富贵是慢热型的，你也是，正好配。",
+guaText:"山天大畜，上艮为山、下乾为天，天在山中，畜而待发。卦辞曰「大畜，利贞，不家食，吉」；《象》曰：天在山中，大畜，君子以多识前言往行，以畜其德。此格财气已聚、本钱未足，主先蓄后发。",
+plain:"大畜就是「大号存钱罐」：不是没钱，是先存着、本事先练着，等盘子够大了再一次性接住。你现在觉得慢，其实是在攒一波大的。别急着跟人比速度，你的赛道在后半程。",
+blessing:"明年，盘子再大一圈，那份财，你接得稳稳的。"},
+{ name:"金库保管员", pattern:"财库格", gua:"地天泰", stamp:"仓满库盈", prob:"6.19",
+verdict:"钱进了你的口袋，就像进了保险箱，轻易别想出来。天生带库，手紧得恰到好处，连打折季都绕着你走。出口：库里留活钱，别把日子过成守仓库，该花的花，库才有进有出、越守越满。",
+guaText:"地天泰，上坤为地、下乾为天，天地交而万物通。卦辞曰「泰，小往大来，吉亨」；《象》曰：天地交，泰，后以财成天地之道。财库格主收藏有门、聚而不散，正合泰卦通达亨盛之象。",
+plain:"泰是六十四卦里数一数二的顺卦：上下的气通了，什么都顺。你的财运就赢在一个「通」字上——进得来，也留得住。唯一要防的是只进不出：水活起来，才是真富贵。",
+blessing:"明年，库里满仓，心里不慌，该享受的也别落下。"},
+{ name:"过路财神", pattern:"财来财去", gua:"水风井", stamp:"流水生财", prob:"1.91",
+verdict:"钱在你手里是过路的：进来时轰轰烈烈，走时悄无声息。但你也不是白过——吃过见过玩过，日子过得比余额精彩。出口：给自己留一道闸，进账先自动存下一笔，剩下的，随你潇洒。",
+guaText:"水风井，上坎为水、下巽为木，木上有水，汲养不息。卦辞曰「井，改邑不改井」；《彖》曰：井养而不穷也。此格财如井水，流转往来，取之不尽的前提，是源头不断、汲取有节。",
+plain:"井这东西很神奇：全村人天天打水，它也不会干——因为底下有活水。你的钱也是流水型，关键不是堵，是保住源头（赚钱的本事），再给井口加个盖（自动存一笔）。流得动，才活得久。",
+blessing:"明年，源头活水不断，你的潇洒有底气撑着。"},
+{ name:"大树乘凉人", pattern:"印星护财", gua:"天火同人", stamp:"好风凭借", prob:"2.23",
+verdict:"你深谙一个道理：站在大树底下，风雨都小三分。平台、单位、贵人，你总能找到那棵树，然后安安稳稳乘凉。出口：乘凉时别忘了自己也在长个子，树会换季，人得自带根。",
+guaText:"天火同人，上乾为天、下离为火，天与火相亲。卦辞曰「同人于野，亨，利涉大川」；《象》曰：天与火，同人，君子以类族辨物。印星护财者，财不孤行，依平台与人脉而稳，正合与人同心之象。",
+plain:"同人就是「跟对人、进对圈」。你的财运一半写在自己手里，一半写在通讯录里。这不丢人——会借势的人，才走得远。只是别光乘凉，也给树浇浇水，关系才能长青。",
+blessing:"明年，大树常青，你也往上再窜一窜。"},
+{ name:"四两选手", pattern:"借力生财", gua:"风天小畜", stamp:"巧劲胜力", prob:"4.90",
+verdict:"本钱不大，杠杆玩得溜：别人的资源、平台、东风，你总能借到点什么，四两拨千斤说的就是你。出口：借来的力要记账，人情和信用都是额度，用超了，比钱更难还。",
+guaText:"风天小畜，上巽为风、下乾为天，风行天上，畜而未雨。卦辞曰「小畜，亨，密云不雨，自我西郊」；《象》曰：风行天上，小畜，君子以懿文德。此格本钱虽小、蓄势待发，主以小博大、借势成事。",
+plain:"小畜就是「小有积蓄、正在攒势」。云已经聚起来了，雨还没下——说的就是你：本钱不大，但势头在攒。别小看这点云，你的下法从来不是砸钱，是等风来。",
+blessing:"明年，风起时你第一个上天，记得带伞就行。"},
+{ name:"闷声发财", pattern:"财星藏而不露", gua:"地山谦", stamp:"不声不响", prob:"5.83",
+verdict:"你发财从不发朋友圈。钱在暗处攒，话在明处少，别人以为你一般般，你的余额笑而不语。低调是你的护城河。出口：偶尔也让信任的人知道你的实力，有些机会，是喊出来的。",
+guaText:"地山谦，上坤为地、下艮为山，地中有山，外朴内高。卦辞曰「谦，亨，君子有终」；《象》曰：地中有山，谦，君子以裒多益寡，称物平施。财星藏而不露者，不争锋芒而自得其利，正合谦卦含章之德。",
+plain:"山藏在地底下，外面看是平地，底下全是货——这就是你。谦卦是六十四卦里少有的全吉卦，古人说低调的人运气不会差。你的余额，就是你最大的秘密武器。",
+blessing:"明年，继续闷声，继续发财，快乐自己知道就好。"},
+{ name:"招财体质", pattern:"财来就我", gua:"地风升", stamp:"财来就我", prob:"2.38",
+verdict:"有些钱是追来的，有些钱是自己找上门的——你属于后者。机会总先敲你的门，连旧外套里都能摸出零钱。出口：门要常开，屋里也要常收拾，财进门的时候，你得有地方放。",
+guaText:"地风升，上坤为地、下巽为木，地中生木，循序而升。卦辞曰「升，元亨，用见大人，勿恤，南征吉」；《象》曰：地中生木，升，君子以顺德，积小以高大。财来就我者，财气自至而渐升，主积小成大、步步登高。",
+plain:"升就是一棵树从土里往上长：不吵不闹，但一直在长高。你的财运就是这种「自动生长型」——机会自己来，你要做的只是别挡路，把根扎稳，它会自己长成材。",
+blessing:"明年，财自己敲门，你只管开门迎接、稳稳收好。"}
+];
+
+// Questions in display order. Scored: {dim, q, opts:[[mainType, subType, text] x4]} — scoring follows option content; display order is shuffled.
+// 次分（+1）路径经 20 万次随机模拟配平微调（17 处），主分与全部文案按定稿。
+// Flavor: {flavor:true, q, opts:[text x4]} — no scoring.
+var QUESTIONS = [
+{ dim:0, q:"发工资那天，你最爽的瞬间是？", opts:[[0,3,"工资准时到账，房租水电自动扣完，还剩不少"],[1,3,"听说某个行业要起飞，连夜研究准备上车"],[2,10,"有人出钱买我的手艺和作品，靠本事吃饭真香"],[9,4,"朋友拉我入伙一个小项目，说能分钱"]]},
+{ dim:0, q:"假如凭空多出一万块，你的第一反应是？", opts:[[10,6,"先存起来，谁也不告诉"],[4,7,"请朋友们吃顿好的，独乐乐不如众乐乐"],[2,5,"报个课、买套装备，把自己再升级一下"],[1,9,"研究一下，投到最近看好的机会里"]]},
+{ dim:0, q:"两份工作摆在你面前，你选？", opts:[[8,7,"大公司稳定岗，旱涝保收，平台靠谱"],[1,3,"小公司高提成，上不封顶，全看本事"],[2,9,"自由职业，靠接单吃饭，时间自己说了算"],[11,5,"先干着，骑驴找马，好机会自己会来敲门"]]},
+{ dim:0, q:"你心里最理想的赚钱画面是？", opts:[[0,6,"每个月固定进账，年年小涨，稳稳的幸福"],[1,6,"一把大的，抵别人三年"],[11,4,"钱自己找上门，我挑着接"],[10,7,"不声不响，账户里躺着一笔谁都不知道的钱"]]},
+{ dim:0, q:"朋友说有个赚钱的路子，你先问？", opts:[[8,3,"靠谱吗？谁在管？——先看平台和人"],[1,3,"能赚多少？窗口期还有多久？"],[2,6,"需要我做什么？我出技术行不行？"],[5,0,"先小试一把，行再加"]]},
+{ dim:1, q:"突然给你一个大项目，预算翻倍，你？", opts:[[5,0,"稳住，先拆成小步，一步一步来"],[1,3,"干！机会不等人，边做边学"],[9,8,"拉个靠谱合伙人一起扛，分工分钱"],[6,5,"先掂量自己的盘子，接不住的绝不硬接"]]},
+{ dim:1, q:"说到理财，你的信条是？", opts:[[0,6,"保本第一，收益跑赢通胀就行"],[1,7,"闲钱可以搏一搏，亏了也不心疼"],[10,9,"不懂的不碰，只碰自己研究透的"],[8,9,"跟着信任的平台和大佬走，省心"]]},
+{ dim:1, q:"一笔大钱要进账了，你最担心的事是？", opts:[[7,4,"担心自己飘了，乱花"],[5,3,"担心接不住，盘子太小盛不下"],[10,6,"担心被人知道，招来借钱的"],[11,9,"不担心，这种好事对我是日常"]]},
+{ dim:1, q:"借钱这件事，你的原则是？", opts:[[6,0,"亲兄弟明算账，该写借条写借条"],[4,11,"二话不说先转过去，情分比钱重"],[5,10,"委婉说最近手紧，留点余地"],[3,9,"帮他出个赚钱的主意，比借钱更管用"]]},
+{ flavor:true, q:"你觉得自己的财运最像哪种天气？", opts:["晴天万里，一直在线","说下雨就下雨，说停就停","闷热的午后，在憋一场大的","看不懂，但总能赶上彩虹"]},
+{ dim:2, q:"你的存款状态最接近？", opts:[[6,0,"有固定储蓄计划，雷打不动"],[7,4,"月底剩多少算多少，随缘"],[2,5,"钱都变成了技能和装备，在我身上存着"],[11,1,"账面不多，但总有意外进账补上"]]},
+{ dim:2, q:"大促之夜，你的购物车画风是？", opts:[[6,10,"提前列好清单，只买清单里的"],[9,7,"凑满减凑到凌晨，羊毛必须薅满"],[4,8,"给家人朋友买的，比给自己买的多"],[0,5,"什么都不买，关掉 App 躲过这一波"]]},
+{ dim:2, q:"刚存下一笔钱，家里突然要换大件，你？", opts:[[6,5,"从备用金里出，计划不乱"],[7,4,"该花就花，钱没了再赚"],[9,10,"先比较半个月，找到最划算的渠道再下手"],[11,10,"正好最近有笔外快，完美覆盖"]]},
+{ dim:2, q:"发了奖金，你的第一件事是？", opts:[[6,0,"先存一半，剩下的再说"],[7,3,"换上种草很久的那件好东西"],[2,8,"囤课囤书囤器材，投资自己不手软"],[5,10,"什么都不做，等攒够一个更大的目标"]]},
+{ dim:3, q:"如果搞个副业，你最想搞哪种？", opts:[[2,0,"把主业技能接出来做私活，稳"],[1,9,"做信息差生意，低买高卖，眼光变现"],[3,11,"搞创意内容，靠流量和粉丝变现"],[4,8,"和朋友合伙开个小店，热热闹闹"]]},
+{ dim:3, q:"想提升收入，你先动哪一招？", opts:[[8,0,"考个证，进个更好的平台"],[2,10,"磨手艺，作品就是名片"],[3,6,"蹲新工具新玩法，第一个吃螃蟹"],[5,7,"先攒本钱，等一个真正的大机会再出手"]]},
+{ dim:3, q:"饭局上，你通常是哪个角色？", opts:[[4,7,"抢着买单的那个，习惯了"],[9,3,"组局的那个，人脉就是财路"],[8,10,"安静听大佬讲的那个，听就是赚"],[11,5,"被邀请的那个，面子也是运气"]]},
+{ dim:3, q:"有人提议跟你合伙赚钱，你？", opts:[[9,6,"先小人后君子，账目分成白纸黑字"],[4,11,"是朋友就信他，干就完了"],[2,5,"我出技术他出钱，分工明确最舒服"],[10,0,"算了，自己干自在，不声不响把钱赚了"]]},
+{ dim:3, q:"年终盘点，你这一年的钱最像？", opts:[[0,6,"稳中有升，账户数字慢慢往上爬"],[1,7,"大起大落，年底一看居然还行"],[2,3,"都变成了本事和家当，钱没闲着"],[10,8,"不声不响，攒出一个小金库"]]},
+{ flavor:true, q:"如果财神爷给你发微信，你希望他发什么？", opts:["一个大红包，什么都不说","一句「明年继续」","一张藏宝图","一个好友推荐：贵人本贵"]}
+];
+
+var DIMS = [
+{ name:"财从哪来", n:5 },
+{ name:"接不接得住", n:4 },
+{ name:"存不存得住", n:4 },
+{ name:"靠什么生财", n:5 }
+];
+
+var SHARE_URL = "https://xiansuanzhang.github.io/caiyun/";
+
+function gcTrack(path, title){
+try {
+if (window.goatcounter && typeof window.goatcounter.count === "function") {
+window.goatcounter.count({ path: path, title: title, event: true });
+}
+} catch (e) {}
+}
+
+/* ================= K-LINE motif (SVG) ================= */
+function seededRand(seed){
+var s = seed;
+return function(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648;};
+}
+function buildKline(svg, seed){
+var rnd = seededRand(seed);
+var W = 720, H = 46, n = 26, step = W / n, bw = step * 0.52;
+var price = H * 0.70, parts = "";
+parts += '<line class="base" x1="0" y1="' + (H - 1) + '" x2="' + W + '" y2="' + (H - 1) + '"/>';
+for (var i = 0; i < n; i++){
+var open = price;
+// trend: starts flat near the bottom, then climbs — level rises from 0.70H to 0.22H (screen y), accelerating late
+var t = i / (n - 1);
+var level = H * (0.70 - 0.48 * Math.pow(t, 1.35));
+var close = open + (rnd() - 0.5) * H * 0.20 + (level - open) * 0.72;
+close = Math.max(4, Math.min(H - 5, close));
+var hi = Math.min(open, close) - rnd() * 4.5;
+var lo = Math.max(open, close) + rnd() * 4.5;
+var cx = i * step + step / 2;
+var up = close <= open; // price axis inverted: close above open = rising
+var cls = up? "up": "dn";
+var top = Math.min(open, close), bot = Math.max(open, close);
+parts += '<line class="wick ' + cls + '" x1="' + cx.toFixed(1) + '" y1="' + hi.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + lo.toFixed(1) + '"/>';
+parts += '<rect class="' + cls + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2.4, bot - top).toFixed(1) + '"/>';
+price = close;
+}
+svg.innerHTML = parts;
+}
+document.querySelectorAll(".kline").forEach(function(svg, i){ buildKline(svg, 2026 + i * 137);});
+
+/* barcode (result page) */
+(function(){
+var rnd = seededRand(2026);
+var parts = "", x = 0;
+while (x < 188){
+var w = 1.5 + rnd() * 3.6;
+if (rnd() > 0.42) parts += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w.toFixed(1) + '" height="52" fill="#141414"/>';
+x += w + 1.2 + rnd() * 2.2;
+}
+document.getElementById("r-barcode").innerHTML = parts;
+})();
+
+/* ================= STATE / FLOW ================= */
+var state = null;
+function freshState(){
+return {
+idx: 0,
+total: [0,0,0,0,0,0,0,0,0,0,0,0],
+dimScores: [ [0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,0] ],
+answers: [],
+cumHist: [],
+result: null
+};
+}
+state = freshState();
+
+var $ = function(id){ return document.getElementById(id);};
+var uaStr = navigator.userAgent || "";
+var isWeChat = /MicroMessenger/i.test(uaStr);
+// 手机（含 iOS / 微信）：保存只走「弹窗出图 + 长按保存到相册」，不给下载按钮，避免触发选文件/下载流程；桌面保留下载按钮。
+var isMobileSave = isWeChat || /Android|iPhone|iPad|iPod|Mobile/i.test(uaStr) ||
+(navigator.maxTouchPoints > 1 && Math.min(window.screen.width || 9999, window.screen.height || 9999) < 900);
+if (isMobileSave){
+var mDlBtn = $("btn-download");
+if (mDlBtn) mDlBtn.hidden = true;
+var mHint = $("modal-hint");
+if (mHint) mHint.textContent = "长按图片保存到相册";
+}
+function show(screen){
+["cover","quiz","result"].forEach(function(s){ $("screen-" + s).hidden = s!== screen;});
+window.scrollTo(0, 0);
+}
+function pad2(n){ return (n < 10? "0": "") + n;}
+
+function renderQuestion(){
+var item = QUESTIONS[state.idx];
+$("prog-text").textContent = "第 " + pad2(state.idx + 1) + " / " + QUESTIONS.length + " 题";
+$("prog-fill").style.width = (state.idx / QUESTIONS.length * 100) + "%";
+$("q-num").textContent = "QUESTION " + pad2(state.idx + 1);
+$("q-text").textContent = item.q;
+var order = item.opts.map(function(_, i){ return i;});
+for (var i = order.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+}
+var box = $("q-opts");
+box.innerHTML = "";
+order.forEach(function(oi, i){
+var opt = item.opts[oi];
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt";
+b.innerHTML = '<span class="opt-tag">' + "ABCD"[i] + ".</span>";
+b.appendChild(document.createTextNode(item.flavor? opt: opt[2]));
+b.addEventListener("click", function(){ answer(item, item.flavor? null: opt);});
+box.appendChild(b);
+});
+var prevBtn = $("btn-prev");
+if (state.idx === 0){
+prevBtn.textContent = "重新挂号";
+prevBtn.disabled = false;
+} else {
+prevBtn.textContent = "← 上一题";
+prevBtn.disabled = false;
+}
+}
+function answer(item, opt){
+if (opt){
+state.total[opt[0]] += 2;
+state.total[opt[1]] += 1;
+state.dimScores[item.dim][opt[0]] += 2;
+state.dimScores[item.dim][opt[1]] += 1;
+state.cumHist.push(state.total.slice());
+state.answers.push({ dim: item.dim, main: opt[0], sub: opt[1] });
+} else {
+state.answers.push(null);
+}
+state.idx++;
+if (state.idx >= QUESTIONS.length){ finish();}
+else renderQuestion();
+}
+function goBack(){
+if (state.idx <= 0) return;
+state.idx--;
+var entry = state.answers.pop();
+if (entry){
+state.total[entry.main] -= 2;
+state.total[entry.sub] -= 1;
+state.dimScores[entry.dim][entry.main] -= 2;
+state.dimScores[entry.dim][entry.sub] -= 1;
+state.cumHist.pop();
+}
+renderQuestion();
+}
+function pickWinner(){
+// 平局规则（按定稿备注）：总分最高者胜；平局先比维度一（财从哪来）得分；再比谁先达到最终总分（按题目顺序）。
+var total = state.total, dim1 = state.dimScores[0];
+var mx = Math.max.apply(null, total);
+var tied = [];
+for (var t = 0; t < 12; t++) if (total[t] === mx) tied.push(t);
+if (tied.length === 1) return tied[0];
+var d1mx = Math.max.apply(null, tied.map(function(t){ return dim1[t];}));
+tied = tied.filter(function(t){ return dim1[t] === d1mx;});
+if (tied.length === 1) return tied[0];
+function firstReach(t){
+for (var i = 0; i < state.cumHist.length; i++) if (state.cumHist[i][t] === total[t]) return i;
+return 99;
+}
+tied.sort(function(a, b){ return (firstReach(a) - firstReach(b)) || (a - b);});
+return tied[0];
+}
+function finish(){
+$("prog-fill").style.width = "100%";
+var idx = pickWinner();
+state.result = idx;
+gcTrack("caiyun/complete/" + TYPES[idx].name, "完成-" + TYPES[idx].name);
+renderResult(idx);
+show("result");
+}
+// 得分条仅改显示映射：原始得分比例（0–1）线性映射到 30%–70%，保持相对高低，不改计分。
+function barRatio(score, n){ return 0.30 + 0.40 * (score / (n * 2));}
+function dimTop(scores){
+var order = scores.map(function(s, t){ return [s, t];});
+order.sort(function(a, b){ return (b[0] - a[0]) || (a[1] - b[1]);});
+return order;
+}
+// 大类型名永远一行、统一字号：以全部 12 个类型名中最长的「领薪专业户」等 5 字名为基准定字号，
+// 最长的能一行放下时，其余名字全部共用同一字号，不按当前名字逐个缩放；该字号仍保持为页面最大字号。
+var LONGEST_TYPE_NAME = TYPES.reduce(function(a, b){ return b.name.length > a.name.length? b.name: a;}, "");
+function unifiedTypeNameSize(){
+var mobile = window.innerWidth <= 480;
+var size = mobile? 38: 44;
+try {
+var wrapW = Math.min(window.innerWidth || 375, 640);
+var contentW = wrapW - 32 - (mobile? 32: 44) - 8; // 外层与卡片左右内边距 + 名字区右侧留白
+var mctx = document.createElement("canvas").getContext("2d");
+var measure = function(s){
+mctx.font = "900 " + s + "px " + '"Noto Sans SC","PingFang SC",sans-serif';
+return mctx.measureText(LONGEST_TYPE_NAME).width + s * 0.03 * Math.max(0, LONGEST_TYPE_NAME.length - 1);
+};
+while (measure(size) > contentW && size > 20) size -= 2;
+} catch (e) {}
+return size;
+}
+function fitTypeName(){
+var el = $("r-name");
+if (!el || !el.textContent) return;
+el.style.fontSize = unifiedTypeNameSize() + "px";
+}
+window.addEventListener("resize", function(){ fitTypeName();});
+function renderResult(idx){
+var t = TYPES[idx];
+$("r-name").textContent = t.name;
+fitTypeName();
+$("r-stamp").textContent = t.stamp;
+$("r-sub-line").textContent = "格局 " + t.pattern + " · 卦象 " + t.gua;
+$("r-prob").textContent = t.prob + "%";
+var box = $("r-dims");
+box.innerHTML = "";
+DIMS.forEach(function(d, di){
+var ranked = dimTop(state.dimScores[di]);
+var lead = ranked[0], second = ranked[1];
+var pct = Math.round(barRatio(lead[0], d.n) * 100);
+var row = document.createElement("div");
+row.className = "dim-row";
+row.innerHTML =
+'<div class="dim-top"><span class="dim-name">' + d.name + '</span></div>' +
+'<div class="dim-mid"><span class="dim-lead">' + TYPES[lead[1]].name + '</span>' +
+'<span class="dim-second">' + TYPES[second[1]].stamp + ' · ' + TYPES[second[1]].name + '</span></div>' +
+'<div class="dim-bar"><i style="width:' + pct + '%"></i></div>';
+box.appendChild(row);
+});
+$("r-gua").textContent = t.guaText;
+$("r-plain").textContent = t.plain;
+$("r-verdict").textContent = t.verdict;
+$("r-blessing").textContent = t.blessing;
+}
+
+/* ================= SHARE / TOAST ================= */
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+function shareText(){
+var t = TYPES[state.result];
+return "我测出来是「" + t.name + "」，鉴定章：" + t.stamp + "。你是哪种有钱人？来测测";
+}
+$("btn-share").addEventListener("click", function(){
+gcTrack("caiyun/share", "点分享");
+var text = shareText();
+if (navigator.share){
+navigator.share({ title: "你是哪种有钱人", text: text, url: SHARE_URL}).catch(function(){});
+} else if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text + " " + SHARE_URL).then(function(){ toast("已复制，去发给朋友吧");}, function(){ toast("复制失败，长按结果图保存也行");});
+} else {
+toast("当前环境不支持分享，保存结果图发给朋友吧");
+}
+});
+
+/* ================= RESULT IMAGE (Canvas) ================= */
+function wrapLines(ctx, text, maxWidth){
+var lines = [], cur = "";
+for (var i = 0; i < text.length; i++){
+var ch = text[i];
+if (ctx.measureText(cur + ch).width > maxWidth && cur){ lines.push(cur); cur = ch;}
+else cur += ch;
+}
+if (cur) lines.push(cur);
+return lines;
+}
+function drawKlineCanvas(ctx, x, y, w, h, seed){
+var rnd = seededRand(seed);
+var n = 26, step = w / n, bw = step * 0.52;
+var price = y + h * 0.70;
+ctx.save();
+ctx.strokeStyle = "#9a9a8e"; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(x, y + h - 1); ctx.lineTo(x + w, y + h - 1); ctx.stroke();
+for (var i = 0; i < n; i++){
+var open = price;
+// trend: starts flat near the bottom, then climbs — level rises from 0.70h to 0.22h (screen y), accelerating late
+var t = i / (n - 1);
+var level = y + h * (0.70 - 0.48 * Math.pow(t, 1.35));
+var close = open + (rnd() - 0.5) * h * 0.20 + (level - open) * 0.72;
+close = Math.max(y + 3, Math.min(y + h - 4, close));
+var hi = Math.min(open, close) - rnd() * 4;
+var lo = Math.max(open, close) + rnd() * 4;
+var cx = x + i * step + step / 2;
+var color = close <= open? "#c0272d": "#141414";
+ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(cx, hi); ctx.lineTo(cx, lo); ctx.stroke();
+var top = Math.min(open, close), bot = Math.max(open, close);
+ctx.fillRect(cx - bw / 2, top, bw, Math.max(2.2, bot - top));
+price = close;
+}
+ctx.restore();
+}
+function drawQR(ctx, x, y, size){
+try {
+if (typeof qrcode!== "function") throw new Error("no qr lib");
+var qr = qrcode(0, "M");
+qr.addData(SHARE_URL);
+qr.make();
+var n = qr.getModuleCount(), cell = size / n;
+ctx.save();
+ctx.fillStyle = "#fff"; ctx.fillRect(x - 8, y - 8, size + 16, size + 16);
+ctx.fillStyle = "#141414";
+for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+if (qr.isDark(r, c)) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+ctx.restore();
+return true;
+} catch (e) {
+ctx.save();
+ctx.strokeStyle = "#141414"; ctx.lineWidth = 2; ctx.strokeRect(x, y, size, size);
+ctx.fillStyle = "#141414"; ctx.font = "600 22px " + MONO; ctx.textAlign = "center";
+ctx.fillText("QR", x + size / 2, y + size / 2 + 8);
+ctx.restore();
+return false;
+}
+}
+var SANS = '"Noto Sans SC","PingFang SC",sans-serif';
+var MONO = '"IBM Plex Mono",monospace';
+var imgDataURL = null;
+
+function buildImage(){
+var idx = state.result, t = TYPES[idx];
+var W = 750, S = 2;
+var INK = "#141414", RED = "#c0272d", SOFT = "#3d3d3d", THIN = "#9a9a8e", FAINT = "#a6a69e";
+var L0 = 56, R0 = W - 56, CW0 = R0 - L0;
+// 先量好每个文字板块的行数，再定画布高度：结果页的板块一个不落，图该多长就多长。
+var mctx = document.createElement("canvas").getContext("2d");
+mctx.font = "400 26.5px " + SANS;
+var guaLines = wrapLines(mctx, t.guaText, CW0);
+var plainLines = wrapLines(mctx, t.plain, CW0);
+var verdictLines = wrapLines(mctx, t.verdict, CW0);
+var blessLines = wrapLines(mctx, t.blessing, CW0);
+// 纵向排版（与下方绘制共用同一套算式）：页眉→类型名/章→概率→四维行情（行高 76、步距 88，止于 780）
+// → 卦象说明 / 大白话 / 判词 / 寄语（每节：标签 +34、正文首行 +40、行距 43）→ 娱乐参考小字 → 条形码 + 二维码。
+var cyPlan = 780;
+[ guaLines, plainLines, verdictLines, blessLines ].forEach(function(lines){
+cyPlan += 34 + 40 + (lines.length - 1) * 43;
+});
+var fineYPlan = cyPlan + 48;
+var byPlan = fineYPlan + 36;
+var H = byPlan + 210;
+var cv = document.createElement("canvas");
+cv.width = W * S; cv.height = H * S;
+var ctx = cv.getContext("2d");
+ctx.scale(S, S);
+ctx.fillStyle = "#fcfcf6"; ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.strokeRect(18, 18, W - 36, H - 36);
+var L = 56, R = W - 56;
+// header
+ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+ctx.font = "900 37px " + SANS;
+ctx.fillText("财运检测报告", L, 92);
+ctx.font = "500 20px " + SANS; ctx.fillStyle = SOFT; ctx.textAlign = "right";
+ctx.fillText("财神科", R, 92);
+ctx.textAlign = "left";
+ctx.font = "500 16px " + MONO; ctx.fillStyle = THIN;
+ctx.fillText("FORTUNE COMPOSITION REPORT", L, 122);
+drawKlineCanvas(ctx, L, 138, R - L, 40, 2026);
+ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(L, 198); ctx.lineTo(R, 198); ctx.stroke();
+// type name + stamp — 类型名永远一行、统一字号：以全部类型名中最长的名字为基准定字号，
+// 最长的在扣除印章预留位后仍能一行放下，其余名字全部共用同一字号，不按当前名字逐个缩放。
+var maxNameW = (R - L) - 168;
+var imgNameSize = 66;
+ctx.font = "900 " + imgNameSize + "px " + SANS;
+while (ctx.measureText(LONGEST_TYPE_NAME).width > maxNameW && imgNameSize > 28){
+imgNameSize -= 3;
+ctx.font = "900 " + imgNameSize + "px " + SANS;
+}
+ctx.fillStyle = INK;
+ctx.fillText(t.name, L, 284);
+var nameW = ctx.measureText(t.name).width;
+ctx.save();
+ctx.translate(Math.min(L + nameW + 58, R - 62), 260); ctx.rotate(-0.16);
+ctx.font = "900 30px " + SANS;
+var sw = ctx.measureText(t.stamp).width + 34;
+ctx.strokeStyle = RED; ctx.lineWidth = 3.5; ctx.strokeRect(-sw / 2, -34, sw, 56);
+ctx.lineWidth = 1.4; ctx.strokeRect(-sw / 2 + 5, -29, sw - 10, 46);
+ctx.fillStyle = RED; ctx.textAlign = "center";
+ctx.fillText(t.stamp, 0, 8);
+ctx.restore();
+ctx.textAlign = "left";
+ctx.font = "400 22px " + SANS; ctx.fillStyle = SOFT;
+ctx.fillText("格局 " + t.pattern + " · 卦象 " + t.gua, L, 328);
+ctx.font = "400 24px " + SANS; ctx.fillStyle = INK;
+ctx.fillText("概率", L, 372);
+ctx.font = "600 30px " + MONO;
+ctx.fillText(t.prob + "%", L + 66, 373);
+// dimension quote rows（与结果页一致：维度名、首位、次位、行情条全画，不画分数）
+var y = 424;
+ctx.font = "500 17px " + SANS; ctx.fillStyle = SOFT;
+ctx.fillText("四 维 行 情", L, y);
+y += 16;
+DIMS.forEach(function(d, di){
+var ranked = dimTop(state.dimScores[di]);
+var lead = ranked[0], second = ranked[1];
+ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.strokeRect(L, y, R - L, 76);
+ctx.fillStyle = SOFT; ctx.font = "400 20px " + SANS;
+ctx.fillText(d.name, L + 18, y + 27);
+ctx.font = "900 23px " + SANS; ctx.fillStyle = INK;
+ctx.fillText(TYPES[lead[1]].name, L + 18, y + 56);
+ctx.font = "400 19px " + SANS; ctx.fillStyle = SOFT; ctx.textAlign = "right";
+ctx.fillText(TYPES[second[1]].stamp + " · " + TYPES[second[1]].name, R - 18, y + 56);
+ctx.textAlign = "left";
+var bw3 = (R - L - 36) * barRatio(lead[0], d.n);
+ctx.fillStyle = INK; ctx.fillRect(L + 18, y + 65, Math.max(0, bw3), 5);
+y += 88;
+});
+// text sections: 卦象说明 / 大白话 / 判词 / 寄语，结果页有的板块一个不落
+var cy = 780;
+function drawSection(label, lines){
+cy += 34;
+ctx.font = "500 17px " + SANS; ctx.fillStyle = SOFT;
+ctx.fillText(label, L, cy);
+cy += 40;
+ctx.font = "400 26.5px " + SANS; ctx.fillStyle = INK;
+lines.forEach(function(ln){ ctx.fillText(ln, L, cy); cy += 43;});
+cy -= 43;
+}
+drawSection("卦 象 说 明", guaLines);
+drawSection("说 人 话", plainLines);
+drawSection("判 词", verdictLines);
+drawSection("寄 语", blessLines);
+// fine print
+ctx.font = "400 14px " + SANS; ctx.fillStyle = FAINT;
+ctx.fillText("框架取自十神与卦象，非生辰排盘，娱乐参考", L, cy + 48);
+// barcode bottom-left
+var by = cy + 48 + 36;
+ctx.fillStyle = INK;
+var rnd = seededRand(2026), bx = L;
+while (bx < L + 218){
+var bw2 = 2 + rnd() * 5;
+if (rnd() > 0.42) ctx.fillRect(bx, by, bw2, 74);
+bx += bw2 + 2 + rnd() * 3;
+}
+ctx.font = "500 17px " + MONO; ctx.fillStyle = SOFT;
+ctx.fillText("YSTJZX-CAIYUNTIJIAN", L, by + 102);
+// QR bottom-right
+drawQR(ctx, R - 148, by - 6, 148);
+ctx.font = "400 17px " + SANS; ctx.fillStyle = INK; ctx.textAlign = "right";
+ctx.fillText("扫码测测你是哪种有钱人", R, by + 172);
+ctx.textAlign = "left";
+return cv.toDataURL("image/png");
+}
+
+$("btn-save").addEventListener("click", function(){
+gcTrack("caiyun/save-image", "保存结果图");
+var btn = $("btn-save");
+btn.textContent = "生成中…";
+var ready = (document.fonts && document.fonts.ready)? document.fonts.ready: Promise.resolve();
+ready.then(function(){
+setTimeout(function(){
+try {
+imgDataURL = buildImage();
+$("result-img").src = imgDataURL;
+$("img-modal").classList.add("open");
+} catch (e) { toast("生成失败，再试一次");}
+btn.textContent = "保存结果图";
+}, 30);
+});
+});
+$("btn-download").addEventListener("click", function(){
+if (!imgDataURL) return;
+var a = document.createElement("a");
+a.href = imgDataURL;
+a.download = "你是哪种有钱人.png";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+});
+$("btn-close-modal").addEventListener("click", function(){ $("img-modal").classList.remove("open");});
+$("img-modal").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open");});
+
+/* ================= WIRING ================= */
+$("btn-start").addEventListener("click", function(){
+gcTrack("caiyun/start", "开始体检");
+state = freshState();
+show("quiz");
+renderQuestion();
+});
+$("btn-prev").addEventListener("click", function(){
+if (state.idx === 0){
+window.location.assign("https://xiansuanzhang.github.io/tijian/");
+} else {
+goBack();
+}
+});
+$("btn-again").addEventListener("click", function(){
+state = freshState();
+show("cover");
+});
+// prevent double-tap zoom on rapid option taps
+document.addEventListener("dblclick", function(e){ e.preventDefault();}, { passive: false});
+</script>
+<script data-goatcounter="https://xiansuanzhang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
